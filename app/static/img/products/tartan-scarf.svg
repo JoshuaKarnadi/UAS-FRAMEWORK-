@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FBF8F1"/>
+      <stop offset="100%" stop-color="#EDE5D5"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#AA8220"/>
+      <stop offset="100%" stop-color="#E5C158"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#96222B"/>
+      <stop offset="100%" stop-color="#5E1117"/>
+    </linearGradient>
+    <linearGradient id="forestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#224938"/>
+      <stop offset="100%" stop-color="#10261C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1A1815" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="320" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="372" height="292" fill="none" stroke="#CBBFA8" stroke-width="1"/>
+  <ellipse cx="200" cy="264" rx="105" ry="14" fill="#1A1815" opacity="0.1"/>
+  
+      <g filter="url(#softShadow)">
+        <!-- Folded Luxury Cashmere/Lambswool Scarf -->
+        <path d="M135 88 L215 88 L235 245 L155 245 Z" fill="url(#crimsonGrad)"/>
+        <path d="M175 88 L255 88 L235 245 L155 245 Z" fill="#821B23"/>
+        <!-- Tartan Stripes -->
+        <path d="M195 88 L212 88 L192 245 L175 245 Z" fill="#132A20" opacity="0.65"/>
+        <path d="M225 88 L235 88 L215 245 L205 245 Z" fill="#132A20" opacity="0.65"/>
+        <line x1="203" y1="88" x2="183" y2="245" stroke="#E5C158" stroke-width="1.8"/>
+        <rect x="168" y="145" width="76" height="12" fill="#132A20" opacity="0.55"/>
+        <rect x="162" y="190" width="76" height="12" fill="#132A20" opacity="0.55"/>
+        <!-- Fringes -->
+        <g stroke="#C8B48A" stroke-width="2">
+          <line x1="160" y1="245" x2="157" y2="263"/>
+          <line x1="170" y1="245" x2="167" y2="263"/>
+          <line x1="180" y1="245" x2="177" y2="263"/>
+          <line x1="190" y1="245" x2="187" y2="263"/>
+          <line x1="200" y1="245" x2="197" y2="263"/>
+          <line x1="210" y1="245" x2="207" y2="263"/>
+          <line x1="220" y1="245" x2="217" y2="263"/>
+          <line x1="230" y1="245" x2="227" y2="263"/>
+        </g>
+        <!-- Woven Heritage Label -->
+        <rect x="182" y="212" width="44" height="18" fill="#FBF8F1" stroke="url(#goldGrad)" stroke-width="1"/>
+        <text x="204" y="224" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" font-weight="bold" fill="#132A20">100% WOOL</text>
+      </g>
+    
+</svg>

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Katalog Hadiah Natal - {{ nama_toko }}{% endblock %}
+
+{% block content %}
+<div class="section-head top">
+  <div>
+    <h2>Katalog Hadiah Natal</h2>
+    <p>Menampilkan {{ jumlah_hasil }} kurasi hadiah dalam mata uang GBP (&pound;)</p>
+  </div>
+  {% if user and not user.is_admin %}
+    <a href="/cart" class="btn btn-primary btn-sm">Keranjang Belanja ({{ cart_count }})</a>
+  {% endif %}
+</div>
+
+<div class="panel" style="margin-bottom:28px;padding:16px 20px;">
+  <form method="get" action="/shop" class="form-inline" style="justify-content:space-between;">
+    <div class="form-inline" style="flex:1;">
+      <input type="text" name="q" value="{{ q }}" placeholder="Cari nama atau deskripsi hadiah..." class="form-control" style="max-width:340px;">
+      <select name="kategori" class="form-control" style="max-width:220px;">
+        <option value="">Semua Kategori</option>
+        {% for kat in kategori_list %}
+          <option value="{{ kat }}" {{ 'selected' if kat == kategori_aktif else '' }}>{{ kat }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-accent">Terapkan</button>
+      {% if q or kategori_aktif %}
+        <a href="/shop" class="btn btn-outline">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+{% if produk %}
+  <div class="grid-3">
+    {% for p in produk %}
+      {% set di_keranjang = cart_qty.get(p.id, 0) %}
+      <article class="product-card">
+        <div class="product-media">
+          <img src="{{ p.image_url or '/static/img/products/default.svg' }}" alt="{{ p.nama_produk }}">
+        </div>
+        <div class="product-info">
+          <div class="product-kicker">
+            <span>{{ p.kategori }}</span>
+            {% if di_keranjang > 0 %}
+              <span class="tag tag-info">Di keranjang: {{ di_keranjang }}</span>
+            {% endif %}
+          </div>
+          <h3 class="product-name">{{ p.nama_produk }}</h3>
+          <p class="product-excerpt">{{ p.deskripsi }}</p>
+          <div class="product-footer">
+            <span class="price">{{ p.harga_gbp | gbp }}</span>
+            {% if p.stok <= 0 %}
+              <span class="stock-note out">Stok Habis</span>
+            {% elif p.status_stok == 'Stok Menipis' %}
+              <span class="stock-note low">Tersisa {{ p.stok }}</span>
+            {% else %}
+              <span class="stock-note">Tersedia: {{ p.stok }}</span>
+            {% endif %}
+          </div>
+
+          <div>
+            {% if user and user.is_admin %}
+              <a href="/admin/products?edit={{ p.id }}" class="btn btn-outline btn-sm btn-block">Edit Produk (Admin)</a>
+            {% elif user %}
+              {% if p.stok > 0 %}
+                <form method="post" action="/cart/add" class="form-inline">
+                  <input type="hidden" name="product_id" value="{{ p.id }}">
+                  <input type="hidden" name="next" value="/shop">
+                  <input type="number" name="quantity" value="1" min="1" max="{{ p.stok }}" class="form-control" style="width:74px;">
+                  <button type="submit" class="btn btn-primary btn-sm" style="flex:1;">+ Tambah ke Keranjang</button>
+                </form>
+              {% else %}
+                <button type="button" class="btn btn-outline btn-sm btn-block" disabled>Stok Habis</button>
+              {% endif %}
+            {% else %}
+              <a href="/login?next=/shop" class="btn btn-outline btn-sm btn-block">Masuk untuk Membeli</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="panel" style="text-align:center;padding:44px;">
+    <p style="margin:0 0 14px;color:var(--text-muted);">Tidak ada produk yang cocok dengan filter pencarian Anda.</p>
+    <a href="/shop" class="btn btn-outline">Tampilkan Semua Produk</a>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Segmentasi Pelanggan AI - {{ nama_toko }}{% endblock %}
+
+{% block content %}
+<div class="section-head top">
+  <div>
+    <h2>Segmentasi Pelanggan AI (K-Means RFM)</h2>
+    <p>Prediksi segmen otomatis dari transaksi toko maupun simulasi input manual</p>
+  </div>
+  <span class="tag {{ 'tag-ok' if model_tersedia else 'tag-out' }}">
+    {{ 'Model K-Means Aktif' if model_tersedia else 'Model .joblib Belum Ditemukan' }}
+  </span>
+</div>
+
+<div class="kpi-grid">
+  {% for s in segmen_urutan %}
+    <div class="kpi-cell" style="padding:16px 20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="tag {{ badge_class(s) }}">{{ s }}</span>
+        <strong class="serif" style="font-size:1.75rem;color:var(--forest);">{{ distribusi[s] }}</strong>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="grid-2" style="margin-bottom:32px;">
+  <div class="panel">
+    <div class="eyebrow">Mode 1 &bull; {{ sumber_toko }}</div>
+    <h3 style="margin:0 0 8px;font-size:1.45rem;">Segmentasi Pelanggan Toko</h3>
+    <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 16px;">
+      Menghitung nilai Recency, Frequency, dan Monetary secara otomatis dari tabel orders customer terdaftar.
+    </p>
+
+    <form method="post" action="/admin/segmentasi/auto">
+      <div class="form-group">
+        <label for="select-customer-rfm">Pilih Customer Bertransaksi</label>
+        <select id="select-customer-rfm" name="user_id" class="form-control" required>
+          <option value="">-- Pilih Pelanggan --</option>
+          {% for item in customers %}
+            <option value="{{ item.user.id }}"
+                    data-r="{{ item.rfm.recency }}"
+                    data-f="{{ item.rfm.frequency }}"
+                    data-m="{{ item.rfm.monetary }}">
+              {{ item.user.nama }} ({{ item.user.email }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div id="rfm-preview" style="background:var(--surface-tint);border:1px solid var(--border);padding:12px 14px;border-radius:var(--radius);margin-bottom:16px;"></div>
+
+      <button type="submit" class="btn btn-accent btn-block" {{ 'disabled' if not customers else '' }}>
+        Hitung &amp; Prediksi Segmen
+      </button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">Mode 2 &bull; {{ sumber_manual }}</div>
+    <h3 style="margin:0 0 8px;font-size:1.45rem;">Simulasi Input RFM Manual</h3>
+    <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 16px;">
+      Masukkan parameter RFM secara manual untuk menguji skenario segmentasi pelanggan (skala GBP).
+    </p>
+
+    {% if error %}
+      <div class="alert alert-error" style="margin-bottom:14px;">{{ error }}</div>
+    {% endif %}
+
+    {% set fd = form_data or {} %}
+    <form method="post" action="/admin/segmentasi/manual">
+      <div class="form-group">
+        <label for="nama_pelanggan">Nama Pelanggan / Skenario</label>
+        <input type="text" id="nama_pelanggan" name="nama_pelanggan" class="form-control"
+               value="{{ fd.get('nama_pelanggan', '') }}" placeholder="Contoh: Pelanggan VIP Natal" required minlength="2" maxlength="100">
+      </div>
+
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="recency">Recency (hari)</label>
+          <input type="number" id="recency" name="recency" min="1" class="form-control"
+                 value="{{ fd.get('recency', '') }}" placeholder="mis. 5" required>
+        </div>
+        <div class="form-group">
+          <label for="frequency">Frequency (kali)</label>
+          <input type="number" id="frequency" name="frequency" min="1" class="form-control"
+                 value="{{ fd.get('frequency', '') }}" placeholder="mis. 12" required>
+        </div>
+        <div class="form-group">
+          <label for="monetary">Monetary (&pound;)</label>
+          <input type="number" step="0.01" min="0.01" id="monetary" name="monetary" class="form-control"
+                 value="{{ fd.get('monetary', '') }}" placeholder="mis. 1500" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Prediksi &amp; Simpan Hasil</button>
+    </form>
+  </div>
+</div>
+
+<div class="panel" style="padding:0;overflow:hidden;">
+  <div style="padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+    <h3 style="margin:0;font-size:1.35rem;">Riwayat Hasil Segmentasi ({{ hasil | length }})</h3>
+  </div>
+
+  {% if hasil %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Pelanggan</th>
+            <th>Sumber</th>
+            <th>R / F / M</th>
+            <th>Segmen (Cluster)</th>
+            <th>Rekomendasi Strategi</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for h in hasil %}
+            <tr>
+              <td style="white-space:nowrap;font-size:12.5px;color:var(--text-muted);">{{ h.created_at | tanggal }}</td>
+              <td><strong>{{ h.nama_pelanggan }}</strong></td>
+              <td>
+                <span class="tag {{ 'tag-info' if h.sumber_data == sumber_toko else 'badge-default' }}">
+                  {{ h.sumber_data }}
+                </span>
+              </td>
+              <td style="white-space:nowrap;">
+                R: <b>{{ h.recency }}h</b> &bull; F: <b>{{ h.frequency }}x</b> &bull; M: <b>{{ h.monetary | gbp }}</b>
+              </td>
+              <td>
+                <span class="tag {{ badge_class(h.segmen) }}">{{ h.segmen }}</span>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">Cluster #{{ h.cluster }}</div>
+              </td>
+              <td style="max-width:300px;font-size:13px;">{{ h.strategi }}</td>
+              <td>
+                <form method="post" action="/admin/segmentasi/{{ h.id }}/delete" data-confirm="Hapus hasil segmentasi '{{ h.nama_pelanggan }}'?">
+                  <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p style="color:var(--text-muted);margin:0;padding:22px;">Belum ada riwayat prediksi segmentasi. Gunakan salah satu form di atas untuk memulai.</p>
+  {% endif %}
+</div>
+{% endblock %}

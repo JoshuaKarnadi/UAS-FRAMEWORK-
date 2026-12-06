@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FBF8F1"/>
+      <stop offset="100%" stop-color="#EDE5D5"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#AA8220"/>
+      <stop offset="100%" stop-color="#E5C158"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#96222B"/>
+      <stop offset="100%" stop-color="#5E1117"/>
+    </linearGradient>
+    <linearGradient id="forestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#224938"/>
+      <stop offset="100%" stop-color="#10261C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1A1815" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="320" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="372" height="292" fill="none" stroke="#CBBFA8" stroke-width="1"/>
+  <ellipse cx="200" cy="264" rx="105" ry="14" fill="#1A1815" opacity="0.1"/>
+  
+      <g filter="url(#softShadow)">
+        <!-- Hanging Ribbon & Brass Cap -->
+        <path d="M200 45 L200 105" stroke="url(#goldGrad)" stroke-width="2.5"/>
+        <rect x="190" y="102" width="20" height="12" rx="2" fill="url(#goldGrad)"/>
+        <!-- Glass Bauble Sphere -->
+        <circle cx="200" cy="182" r="70" fill="#FFFDF9" stroke="url(#goldGrad)" stroke-width="2.5"/>
+        <circle cx="200" cy="182" r="63" fill="#F4EFE4"/>
+        <!-- Snow Branch -->
+        <path d="M148 206 Q200 198 252 204" stroke="#5C4033" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- English Robin Redbreast -->
+        <ellipse cx="202" cy="182" rx="24" ry="20" fill="#7A5C43"/>
+        <path d="M180 180 C180 166, 204 166, 206 182 C206 196, 182 196, 180 180 Z" fill="url(#crimsonGrad)"/>
+        <circle cx="192" cy="166" r="13" fill="#7A5C43"/>
+        <path d="M180 166 C180 160, 192 160, 193 168 C192 174, 181 174, 180 166 Z" fill="url(#crimsonGrad)"/>
+        <polygon points="179,165 170,168 179,171" fill="#2C2621"/>
+        <circle cx="187" cy="163" r="2" fill="#1A1815"/>
+        <!-- Gold Sparkles -->
+        <circle cx="170" cy="142" r="2" fill="url(#goldGrad)"/>
+        <circle cx="234" cy="148" r="2.5" fill="url(#goldGrad)"/>
+        <circle cx="226" cy="222" r="2" fill="url(#goldGrad)"/>
+      </g>
+    
+</svg>

@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Beranda - {{ nama_toko }}{% endblock %}
+
+{% block content %}
+<section class="editorial-hero">
+  <div class="hero-left">
+    <div class="eyebrow">The Winter Collection &bull; AI-Driven Retail</div>
+    <h1>{{ tagline }}.</h1>
+    <p>Koleksi hadiah Natal klasik Inggris mulai dari keranjang hamper, puding tradisional, hingga teh rempah musim dingin—terintegrasi dengan segmentasi pelanggan berbasis K-Means Clustering.</p>
+    <div class="hero-actions">
+      <a href="/shop" class="btn btn-primary">Jelajahi Katalog</a>
+      {% if user and user.is_admin %}
+        <a href="/admin/segmentasi" class="btn btn-outline">Buka Segmentasi AI</a>
+      {% elif not user %}
+        <a href="/login" class="btn btn-outline">Masuk Akun Demo</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <aside class="hero-right">
+    <div class="hero-right-head">
+      <span>Machine Learning Architecture</span>
+      <h3>RFM Segmentation Model</h3>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <strong>{{ info.model.algoritma }} (k={{ info.model.k }})</strong>
+        <span>Algoritma Clustering</span>
+      </div>
+      <div class="spec-item">
+        <strong>{{ "{:,}".format(info.dataset.jumlah_pelanggan) }}</strong>
+        <span>Pelanggan UCI Retail II</span>
+      </div>
+      <div class="spec-item">
+        <strong>{{ "%.4f"|format(info.metrics.silhouette_score) }}</strong>
+        <span>Silhouette Score</span>
+      </div>
+      <div class="spec-item">
+        <strong>{{ total_produk }} Kurasi</strong>
+        <span>Produk Hadiah Aktif</span>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<div class="section-head">
+  <div>
+    <h2>Kurasi Hadiah Unggulan</h2>
+    <p>Pilihan favorit musim dingin dari katalog {{ nama_toko }}</p>
+  </div>
+  <a href="/shop" class="btn btn-outline btn-sm">Lihat Seluruh Katalog ({{ total_produk }}) &rarr;</a>
+</div>
+
+<div class="grid-4">
+  {% for p in produk_unggulan %}
+    <article class="product-card">
+      <div class="product-media">
+        <img src="{{ p.image_url or '/static/img/products/default.svg' }}" alt="{{ p.nama_produk }}">
+      </div>
+      <div class="product-info">
+        <div class="product-kicker">
+          <span>{{ p.kategori }}</span>
+          <span class="stock-note {{ 'low' if p.status_stok == 'Stok Menipis' else '' }}">Stok {{ p.stok }}</span>
+        </div>
+        <h3 class="product-name">{{ p.nama_produk }}</h3>
+        <p class="product-excerpt">{{ p.deskripsi[:92] }}{% if p.deskripsi|length > 92 %}...{% endif %}</p>
+        <div class="product-footer">
+          <span class="price">{{ p.harga_gbp | gbp }}</span>
+          <span class="stock-note">GBP</span>
+        </div>
+        {% if user and not user.is_admin %}
+          <form method="post" action="/cart/add">
+            <input type="hidden" name="product_id" value="{{ p.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <input type="hidden" name="next" value="/">
+            <button type="submit" class="btn btn-accent btn-sm btn-block">+ Tambah ke Keranjang</button>
+          </form>
+        {% elif not user %}
+          <a href="/shop" class="btn btn-outline btn-sm btn-block">Detail Produk</a>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>
+
+<div class="section-head">
+  <div>
+    <h2>Profil 4 Segmen Pelanggan (RFM)</h2>
+    <p>Karakteristik cluster dan rekomendasi strategi pemasaran hasil pelatihan K-Means</p>
+  </div>
+  <span class="tag {{ 'tag-ok' if model_tersedia else 'tag-low' }}">
+    {{ 'Model .joblib Aktif' if model_tersedia else 'Fallback Metadata' }}
+  </span>
+</div>
+
+<div class="grid-2">
+  {% for seg in profil_segmen %}
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="tag {{ seg.badge }}" style="font-size:12.5px;padding:3px 10px;">{{ seg.segmen }}</span>
+        {% if seg.statistik %}
+          <span style="font-size:12.5px;color:var(--text-muted);">
+            Cluster #{{ seg.statistik.cluster }} &bull; {{ "{:,}".format(seg.statistik.jumlah) }} pelanggan
+          </span>
+        {% endif %}
+      </div>
+      <p style="margin:0 0 14px;font-size:14px;">{{ seg.strategi }}</p>
+      {% if seg.statistik %}
+        <div style="border-top:1px solid var(--border);padding-top:10px;font-size:13px;display:flex;gap:18px;flex-wrap:wrap;color:var(--text-muted);">
+          <span>Median R: <strong style="color:var(--text);">{{ seg.statistik.recency }} hari</strong></span>
+          <span>Median F: <strong style="color:var(--text);">{{ seg.statistik.frequency }}x</strong></span>
+          <span>Median M: <strong style="color:var(--text);">{{ seg.statistik.monetary | gbp }}</strong></span>
+        </div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>
+
+<div class="section-head">
+  <div>
+    <h2>Metodologi Dataset &amp; Evaluasi Model</h2>
+    <p>{{ info.dataset.nama }} ({{ info.dataset.tanggal_awal }} s.d. {{ info.dataset.tanggal_akhir }})</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="panel" style="padding:0;overflow:hidden;">
+    <div style="padding:18px 22px;border-bottom:1px solid var(--border);">
+      <h3 style="margin:0;font-size:1.35rem;">Ringkasan Dataset &amp; Preprocessing</h3>
+    </div>
+    <table>
+      <tr><th>Baris Mentah</th><td>{{ "{:,}".format(info.dataset.baris_mentah) }} transaksi</td></tr>
+      <tr><th>Baris Bersih</th><td>{{ "{:,}".format(info.dataset.baris_bersih) }} transaksi valid</td></tr>
+      <tr><th>Pelanggan Unik</th><td>{{ "{:,}".format(info.dataset.jumlah_pelanggan) }} pelanggan ({{ info.dataset.negara }} negara)</td></tr>
+      <tr><th>Preprocessing</th><td>{{ info.model.preprocessing }} ({{ info.model.fitur | join(', ') }})</td></tr>
+    </table>
+  </div>
+
+  <div class="panel" style="padding:0;overflow:hidden;">
+    <div style="padding:18px 22px;border-bottom:1px solid var(--border);">
+      <h3 style="margin:0;font-size:1.35rem;">Metrik Evaluasi Clustering (k = {{ info.model.k }})</h3>
+    </div>
+    <table>
+      <tr><th>Silhouette Score</th><td><strong>{{ "%.4f"|format(info.metrics.silhouette_score) }}</strong> (mendekati 1 semakin baik)</td></tr>
+      <tr><th>Davies-Bouldin Index</th><td><strong>{{ "%.4f"|format(info.metrics.davies_bouldin_index) }}</strong> (semakin kecil semakin baik)</td></tr>
+      <tr><th>Calinski-Harabasz</th><td><strong>{{ "%.2f"|format(info.metrics.calinski_harabasz) }}</strong> (separasi antar cluster tinggi)</td></tr>
+    </table>
+  </div>
+</div>
+
+{% if grafik.elbow or grafik.cluster %}
+  <div class="grid-2" style="margin-top:24px;">
+    {% if grafik.elbow %}
+      <div class="panel">
+        <h3 style="margin:0 0 12px;font-size:1.3rem;">Grafik Elbow &amp; Silhouette</h3>
+        <img src="/static/img/elbow.png" alt="Grafik Elbow Method">
+      </div>
+    {% endif %}
+    {% if grafik.cluster %}
+      <div class="panel">
+        <h3 style="margin:0 0 12px;font-size:1.3rem;">Visualisasi Persebaran Cluster RFM</h3>
+        <img src="/static/img/cluster.png" alt="Visualisasi Cluster">
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

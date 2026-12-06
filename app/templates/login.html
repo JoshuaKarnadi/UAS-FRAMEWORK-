@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Masuk - {{ nama_toko }}{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="panel">
+    <div class="eyebrow">Member &amp; Staff Access</div>
+    <h2 style="margin:0 0 6px;font-size:1.85rem;">Masuk ke {{ nama_toko }}</h2>
+    <p style="color:var(--text-muted);font-size:13.5px;margin:0 0 20px;">Gunakan akun Customer untuk berbelanja atau akun Admin untuk mengelola produk &amp; segmentasi AI.</p>
+
+    {% if error %}
+      <div class="alert alert-error" style="margin-bottom:16px;">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/login">
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" class="form-control" value="{{ email }}" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-accent btn-block">Masuk</button>
+    </form>
+
+    <p style="text-align:center;font-size:13.5px;margin:18px 0 0;color:var(--text-muted);">
+      Belum punya akun pelanggan? <a href="/register">Daftar di sini</a>
+    </p>
+
+    <div class="demo-box">
+      <strong>Akun Demo Tersedia (Klik Isi Otomatis):</strong>
+      <div class="demo-item">
+        <span><b>Admin:</b> admin@albionnoel.com / admin123</span>
+        <button type="button" class="btn btn-sm btn-outline" data-fill-email="admin@albionnoel.com" data-fill-pass="admin123">Isi</button>
+      </div>
+      <div class="demo-item">
+        <span><b>Customer 1:</b> joshua@example.com / user123</span>
+        <button type="button" class="btn btn-sm btn-outline" data-fill-email="joshua@example.com" data-fill-pass="user123">Isi</button>
+      </div>
+      <div class="demo-item">
+        <span><b>Customer 2:</b> jovan@example.com / user123</span>
+        <button type="button" class="btn btn-sm btn-outline" data-fill-email="jovan@example.com" data-fill-pass="user123">Isi</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

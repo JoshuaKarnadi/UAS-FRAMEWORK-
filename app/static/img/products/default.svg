@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FBF8F1"/>
+      <stop offset="100%" stop-color="#EDE5D5"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#AA8220"/>
+      <stop offset="100%" stop-color="#E5C158"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#96222B"/>
+      <stop offset="100%" stop-color="#5E1117"/>
+    </linearGradient>
+    <linearGradient id="forestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#224938"/>
+      <stop offset="100%" stop-color="#10261C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1A1815" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="320" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="372" height="292" fill="none" stroke="#CBBFA8" stroke-width="1"/>
+  <ellipse cx="200" cy="264" rx="105" ry="14" fill="#1A1815" opacity="0.1"/>
+  
+      <g filter="url(#softShadow)">
+        <rect x="135" y="118" width="130" height="124" rx="6" fill="url(#forestGrad)"/>
+        <rect x="130" y="102" width="140" height="22" rx="4" fill="#1B3B2D"/>
+        <rect x="190" y="102" width="20" height="140" fill="url(#crimsonGrad)"/>
+        <rect x="135" y="164" width="130" height="18" fill="url(#crimsonGrad)"/>
+        <path d="M200 102 C175 74, 155 96, 185 102 Z" fill="url(#goldGrad)"/>
+        <path d="M200 102 C225 74, 245 96, 215 102 Z" fill="url(#goldGrad)"/>
+      </g>
+    
+</svg>

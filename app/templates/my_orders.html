@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Pesanan Saya - {{ nama_toko }}{% endblock %}
+
+{% block content %}
+<div class="section-head top">
+  <div>
+    <h2>Riwayat Pesanan Saya</h2>
+    <p>Data transaksi Anda menjadi dasar perhitungan RFM otomatis pada sistem</p>
+  </div>
+  <a href="/shop" class="btn btn-primary btn-sm">+ Belanja Lagi</a>
+</div>
+
+<div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr);">
+  <div class="kpi-cell">
+    <div class="kpi-label">Total Transaksi (Frequency)</div>
+    <div class="kpi-val">{{ ringkasan.jumlah_order }} Pesanan</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Total Belanja (Monetary)</div>
+    <div class="kpi-val" style="color:var(--crimson);">{{ ringkasan.total_belanja | gbp }}</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Transaksi Terakhir</div>
+    <div class="kpi-val" style="font-size:1.55rem;">{{ ringkasan.terakhir | tanggal_pendek }}</div>
+  </div>
+</div>
+
+{% if orders %}
+  <div style="display:flex;flex-direction:column;gap:18px;">
+    {% for o in orders %}
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px;">
+          <div>
+            <strong style="font-size:15px;color:var(--forest);">Pesanan #{{ o.id }}</strong>
+            <span style="color:var(--text-muted);font-size:13px;margin-left:10px;">{{ o.created_at | tanggal }}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span class="tag {{ 'tag-ok' if o.status == 'Selesai' else 'tag-info' }}">{{ o.status }}</span>
+            <strong class="serif" style="color:var(--crimson);font-size:1.3rem;">{{ o.total_gbp | gbp }}</strong>
+          </div>
+        </div>
+
+        <ul style="margin:0 0 14px;padding-left:18px;font-size:14px;">
+          {% for item in o.items %}
+            <li style="margin-bottom:4px;">{{ item.nama_produk }} &times; {{ item.quantity }} &mdash; <strong>{{ item.subtotal | gbp }}</strong></li>
+          {% endfor %}
+        </ul>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--surface-tint);padding:12px 14px;border-radius:var(--radius);border:1px solid var(--border);">
+          <div style="flex:1;min-width:240px;">
+            {% if o.status in status_bisa_edit %}
+              <form method="post" action="/my-orders/{{ o.id }}/catatan" class="form-inline">
+                <input type="text" name="catatan_hadiah" value="{{ o.catatan_hadiah or '' }}" placeholder="Catatan kartu ucapan..." maxlength="500" class="form-control" style="flex:1;min-width:200px;">
+                <button type="submit" class="btn btn-sm btn-accent">Simpan Ucapan</button>
+              </form>
+            {% else %}
+              <div style="font-size:13.5px;">
+                <strong>Catatan Ucapan:</strong> {{ o.catatan_hadiah or '-' }}
+              </div>
+            {% endif %}
+          </div>
+
+          {% if o.status == status_bisa_batal %}
+            <form method="post" action="/my-orders/{{ o.id }}/cancel" data-confirm="Batalkan pesanan #{{ o.id }}? Stok produk akan dikembalikan.">
+              <button type="submit" class="btn btn-sm btn-danger">Batalkan Pesanan</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="panel" style="text-align:center;padding:44px;">
+    <p style="margin:0 0 14px;color:var(--text-muted);">Anda belum memiliki riwayat pesanan.</p>
+    <a href="/shop" class="btn btn-primary">Mulai Belanja</a>
+  </div>
+{% endif %}
+{% endblock %}

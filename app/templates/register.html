@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Daftar Akun - {{ nama_toko }}{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="panel">
+    <div class="eyebrow">New Customer Registration</div>
+    <h2 style="margin:0 0 6px;font-size:1.85rem;">Buat Akun Pelanggan</h2>
+    <p style="color:var(--text-muted);font-size:13.5px;margin:0 0 20px;">Daftar untuk memesan hadiah Natal klasik dan memantau riwayat transaksi Anda.</p>
+
+    {% if error %}
+      <div class="alert alert-error" style="margin-bottom:16px;">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/register">
+      <div class="form-group">
+        <label for="nama">Nama Lengkap</label>
+        <input type="text" id="nama" name="nama" class="form-control" value="{{ form.nama }}" required minlength="2" maxlength="100">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" class="form-control" value="{{ form.email }}" required maxlength="150">
+      </div>
+      <div class="form-group">
+        <label for="password">Password (minimal 6 karakter)</label>
+        <input type="password" id="password" name="password" class="form-control" required minlength="6">
+      </div>
+      <div class="form-group">
+        <label for="konfirmasi_password">Konfirmasi Password</label>
+        <input type="password" id="konfirmasi_password" name="konfirmasi_password" class="form-control" required minlength="6">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Buat Akun</button>
+    </form>
+
+    <p style="text-align:center;font-size:13.5px;margin:18px 0 0;color:var(--text-muted);">
+      Sudah memiliki akun? <a href="/login">Masuk di sini</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

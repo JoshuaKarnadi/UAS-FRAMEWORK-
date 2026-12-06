@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ nama_toko }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="top-strip">
+    Festive Gifting &bull; Curated British Christmas Hampers &amp; RFM Customer Intelligence
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-title">YUBIEM</span>
+        <span class="brand-sub">Est. 2026 &bull; Gift Shop</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="{{ 'active' if path == '/' else '' }}">Beranda</a>
+        <a href="/shop" class="{{ 'active' if path.startswith('/shop') else '' }}">Katalog</a>
+        <a href="/contact" class="{{ 'active' if path.startswith('/contact') else '' }}">Contact Us</a>
+
+        {% if user and user.is_admin %}
+          <a href="/admin" class="{{ 'active' if path == '/admin' else '' }}">Dashboard</a>
+          <a href="/admin/products" class="{{ 'active' if path.startswith('/admin/products') else '' }}">Kelola Produk</a>
+          <a href="/admin/segmentasi" class="{{ 'active' if path.startswith('/admin/segmentasi') else '' }}">Segmentasi AI</a>
+        {% elif user %}
+          <a href="/cart" class="cart-link {{ 'active' if path.startswith('/cart') else '' }}">
+            Keranjang ({{ cart_count }})
+          </a>
+          <a href="/my-orders" class="{{ 'active' if path.startswith('/my-orders') else '' }}">Pesanan Saya</a>
+        {% endif %}
+      </nav>
+
+      <div class="nav-user">
+        {% if user %}
+          <span class="user-tag">{{ 'Admin' if user.is_admin else 'Customer' }} &bull; {{ user.nama }}</span>
+          <a href="/logout" class="btn btn-sm btn-outline">Keluar</a>
+        {% else %}
+          <a href="/login" class="btn btn-sm btn-outline">Masuk</a>
+          <a href="/register" class="btn btn-sm btn-accent">Daftar</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      {% if flash_messages %}
+        <div class="flash-stack">
+          {% for msg in flash_messages %}
+            <div class="alert alert-{{ msg.kind }}">
+              <span>{{ msg.text }}</span>
+              <button type="button" class="alert-close" aria-label="Tutup">&times;</button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:var(--font-serif);font-size:1.15rem;color:#FFF;">{{ nama_toko }}</strong>
+        &mdash; {{ tagline }}
+      </div>
+      <div>
+        UAS Pemrograman Web Framework (Python) &bull; Informatika UBM 5PIF3 &bull; <a href="/contact">Tim Pengembang</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Keranjang Belanja - {{ nama_toko }}{% endblock %}
+
+{% block content %}
+<div class="section-head top">
+  <div>
+    <h2>Keranjang Belanja</h2>
+    <p>Periksa rincian pesanan sebelum menyelesaikan checkout</p>
+  </div>
+  <a href="/shop" class="btn btn-outline btn-sm">&larr; Lanjut Belanja</a>
+</div>
+
+{% if items %}
+  {% if ada_masalah_stok %}
+    <div class="alert alert-warning" style="margin-bottom:20px;">
+      Ada item di keranjang yang jumlahnya melebihi stok tersedia. Sesuaikan jumlah terlebih dahulu.
+    </div>
+  {% endif %}
+
+  <div class="grid-2" style="grid-template-columns: 1.65fr 1fr; align-items:start;">
+    <div class="panel table-wrap" style="padding:0;">
+      <table>
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Harga</th>
+            <th>Jumlah</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in items %}
+            {% set p = row.product %}
+            <tr>
+              <td>
+                <div style="display:flex;gap:14px;align-items:center;">
+                  <img src="{{ p.image_url or '/static/img/products/default.svg' }}" alt="{{ p.nama_produk }}" style="width:54px;height:44px;object-fit:cover;border:1px solid var(--border);border-radius:3px;">
+                  <div>
+                    <strong style="color:var(--forest);">{{ p.nama_produk }}</strong>
+                    <div style="font-size:12px;color:var(--text-muted);">Stok tersedia: {{ p.stok }}</div>
+                    {% if row.melebihi_stok %}
+                      <span class="tag tag-out">Melebihi stok</span>
+                    {% endif %}
+                  </div>
+                </div>
+              </td>
+              <td>{{ p.harga_gbp | gbp }}</td>
+              <td>
+                <form method="post" action="/cart/update" class="form-inline">
+                  <input type="hidden" name="product_id" value="{{ p.id }}">
+                  <input type="number" name="quantity" value="{{ row.quantity }}" min="0" max="{{ p.stok }}" class="form-control" style="width:70px;padding:6px 8px;">
+                  <button type="submit" class="btn btn-sm btn-outline">Ubah</button>
+                </form>
+              </td>
+              <td><strong>{{ row.subtotal | gbp }}</strong></td>
+              <td>
+                <form method="post" action="/cart/delete" data-confirm="Hapus '{{ p.nama_produk }}' dari keranjang?">
+                  <input type="hidden" name="product_id" value="{{ p.id }}">
+                  <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin:0 0 14px;font-size:1.45rem;">Ringkasan Pesanan</h3>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:18px;">
+        <span style="color:var(--text-muted);">Total Pembayaran</span>
+        <strong class="serif" style="font-size:1.65rem;color:var(--crimson);">{{ total | gbp }}</strong>
+      </div>
+
+      <form method="post" action="/cart/checkout">
+        <div class="form-group">
+          <label for="catatan_hadiah">Catatan Kartu Ucapan Natal (Opsional)</label>
+          <textarea id="catatan_hadiah" name="catatan_hadiah" rows="3" maxlength="500" class="form-control" placeholder="Tulis pesan hangat untuk penerima hadiah..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" {{ 'disabled' if ada_masalah_stok else '' }}>
+          Selesaikan Checkout
+        </button>
+      </form>
+    </div>
+  </div>
+{% else %}
+  <div class="panel" style="text-align:center;padding:48px;">
+    <h3 style="margin:0 0 8px;font-size:1.5rem;">Keranjang Belanja Kosong</h3>
+    <p style="color:var(--text-muted);margin:0 0 18px;">Pilih hampers dan hadiah Natal klasik dari katalog kami untuk memulai.</p>
+    <a href="/shop" class="btn btn-primary">Lihat Katalog</a>
+  </div>
+{% endif %}
+{% endblock %}

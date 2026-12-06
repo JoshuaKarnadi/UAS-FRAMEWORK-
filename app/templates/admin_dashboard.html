@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Admin - {{ nama_toko }}{% endblock %}
+
+{% block content %}
+<div class="section-head top">
+  <div>
+    <h2>Dashboard Admin</h2>
+    <p>Ringkasan operasional toko, pesanan masuk, dan distribusi segmen pelanggan AI</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <a href="/admin/products" class="btn btn-outline btn-sm">Kelola Produk</a>
+    <a href="/admin/segmentasi" class="btn btn-primary btn-sm">Prediksi Segmentasi AI</a>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-cell">
+    <div class="kpi-label">Total Pendapatan</div>
+    <div class="kpi-val" style="color:var(--crimson);">{{ total_pendapatan | gbp }}</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Total Pesanan</div>
+    <div class="kpi-val">{{ total_pesanan }}</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Produk / Customer</div>
+    <div class="kpi-val">{{ total_produk }} / {{ total_customer }}</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-label">Hasil Segmentasi AI</div>
+    <div class="kpi-val">{{ total_segmentasi }}</div>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:28px;">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 style="margin:0;font-size:1.35rem;">Distribusi Segmen Tersimpan</h3>
+      <span class="tag {{ 'tag-ok' if model_tersedia else 'tag-out' }}">
+        {{ 'Model Aktif' if model_tersedia else 'Model Belum Ada' }}
+      </span>
+    </div>
+    {% for s in segmen_urutan %}
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:13.5px;">
+          <span><span class="tag {{ badge_class(s) }}">{{ s }}</span></span>
+          <span><strong>{{ distribusi[s] }}</strong> ({{ persen_segmen[s] }}%)</span>
+        </div>
+        <div class="bar-bg">
+          <div class="bar-fill" style="width: {{ persen_segmen[s] }}%;"></div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="panel" style="padding:0;overflow:hidden;">
+    <div style="padding:18px 22px;border-bottom:1px solid var(--border);">
+      <h3 style="margin:0;font-size:1.35rem;">Peringatan Stok Menipis (&le; {{ batas_stok }})</h3>
+    </div>
+    {% if produk_menipis %}
+      <table>
+        <thead>
+          <tr><th>Produk</th><th>Stok</th><th>Aksi</th></tr>
+        </thead>
+        <tbody>
+          {% for p in produk_menipis %}
+            <tr>
+              <td>{{ p.nama_produk }}</td>
+              <td><span class="tag {{ 'tag-out' if p.stok <= 0 else 'tag-low' }}">{{ p.stok }}</span></td>
+              <td><a href="/admin/products?edit={{ p.id }}" class="btn btn-sm btn-outline">Restock</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="color:var(--text-muted);margin:0;padding:22px;">Semua stok produk dalam kondisi aman.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="panel" style="padding:0;overflow:hidden;">
+  <div style="padding:18px 22px;border-bottom:1px solid var(--border);">
+    <h3 style="margin:0;font-size:1.35rem;">Pesanan Terbaru</h3>
+  </div>
+  {% if pesanan_terbaru %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Pelanggan</th>
+            <th>Item</th>
+            <th>Total</th>
+            <th>Catatan</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for o in pesanan_terbaru %}
+            <tr>
+              <td>#{{ o.id }}</td>
+              <td>
+                <strong>{{ o.user.nama if o.user else 'User' }}</strong>
+                <div style="font-size:12px;color:var(--text-muted);">{{ o.created_at | tanggal }}</div>
+              </td>
+              <td>{{ o.jumlah_item }} item</td>
+              <td><strong>{{ o.total_gbp | gbp }}</strong></td>
+              <td style="max-width:200px;font-size:13px;color:var(--text-muted);">{{ o.catatan_hadiah or '-' }}</td>
+              <td>
+                <form method="post" action="/admin/orders/{{ o.id }}/status" class="form-inline">
+                  <select name="status" class="form-control" style="padding:5px 8px;font-size:13px;width:auto;">
+                    {% for st in status_list %}
+                      <option value="{{ st }}" {{ 'selected' if st == o.status else '' }}>{{ st }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-sm btn-accent">Update</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p style="color:var(--text-muted);margin:0;padding:22px;">Belum ada pesanan masuk.</p>
+  {% endif %}
+</div>
+{% endblock %}

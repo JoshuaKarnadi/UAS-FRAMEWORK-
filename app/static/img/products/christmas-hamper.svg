@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FBF8F1"/>
+      <stop offset="100%" stop-color="#EDE5D5"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#AA8220"/>
+      <stop offset="100%" stop-color="#E5C158"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#96222B"/>
+      <stop offset="100%" stop-color="#5E1117"/>
+    </linearGradient>
+    <linearGradient id="forestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#224938"/>
+      <stop offset="100%" stop-color="#10261C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1A1815" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="320" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="372" height="292" fill="none" stroke="#CBBFA8" stroke-width="1"/>
+  <ellipse cx="200" cy="264" rx="105" ry="14" fill="#1A1815" opacity="0.1"/>
+  
+      <g filter="url(#softShadow)">
+        <!-- Gift Contents Peeking Out -->
+        <rect x="122" y="102" width="32" height="65" rx="4" fill="url(#forestGrad)"/>
+        <rect x="160" y="90" width="42" height="75" rx="4" fill="url(#crimsonGrad)"/>
+        <rect x="208" y="106" width="54" height="60" rx="4" fill="#E5C158"/>
+        <!-- Open Wicker Lid -->
+        <path d="M106 148 L120 118 L280 118 L294 148 Z" fill="#A67B46" stroke="#7C582B" stroke-width="1.5"/>
+        <!-- Woven Wicker Basket Body -->
+        <path d="M104 148 L296 148 L282 246 L118 246 Z" fill="#C2955B" stroke="#7C582B" stroke-width="2"/>
+        <!-- Wicker Texture Lines -->
+        <g stroke="#8C6432" stroke-width="1.2" opacity="0.55">
+          <line x1="108" y1="172" x2="292" y2="172"/>
+          <line x1="112" y1="196" x2="288" y2="196"/>
+          <line x1="115" y1="220" x2="285" y2="220"/>
+          <line x1="150" y1="148" x2="154" y2="246"/>
+          <line x1="200" y1="148" x2="200" y2="246"/>
+          <line x1="250" y1="148" x2="246" y2="246"/>
+        </g>
+        <!-- Leather Straps -->
+        <rect x="142" y="144" width="12" height="102" fill="#4A2511"/>
+        <rect x="246" y="144" width="12" height="102" fill="#4A2511"/>
+        <rect x="140" y="176" width="16" height="10" fill="url(#goldGrad)"/>
+        <rect x="244" y="176" width="16" height="10" fill="url(#goldGrad)"/>
+        <!-- YUBIEM Crest Plate -->
+        <rect x="166" y="182" width="68" height="28" rx="3" fill="#132A20" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <text x="200" y="199" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-weight="bold" fill="#E5C158" letter-spacing="1">YUBIEM</text>
+      </g>
+    
+</svg>

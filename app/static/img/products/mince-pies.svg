@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FBF8F1"/>
+      <stop offset="100%" stop-color="#EDE5D5"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#AA8220"/>
+      <stop offset="100%" stop-color="#E5C158"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#96222B"/>
+      <stop offset="100%" stop-color="#5E1117"/>
+    </linearGradient>
+    <linearGradient id="forestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#224938"/>
+      <stop offset="100%" stop-color="#10261C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1A1815" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="320" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="372" height="292" fill="none" stroke="#CBBFA8" stroke-width="1"/>
+  <ellipse cx="200" cy="264" rx="105" ry="14" fill="#1A1815" opacity="0.1"/>
+  
+      <g filter="url(#softShadow)">
+        <!-- Luxury Heritage Gift Box -->
+        <rect x="95" y="135" width="210" height="115" rx="6" fill="url(#forestGrad)"/>
+        <rect x="103" y="143" width="194" height="99" rx="3" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+        <!-- Ribbon -->
+        <rect x="188" y="135" width="24" height="115" fill="url(#crimsonGrad)"/>
+        <rect x="95" y="182" width="210" height="22" fill="url(#crimsonGrad)"/>
+        <!-- Gold Crest Label -->
+        <ellipse cx="200" cy="193" rx="44" ry="24" fill="#FBF8F1" stroke="url(#goldGrad)" stroke-width="2"/>
+        <text x="200" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="10" font-weight="bold" fill="#132A20">YUBIEM</text>
+        <text x="200" y="202" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#7A1C24">MINCE PIES</text>
+        <!-- Foreground Mince Pie -->
+        <path d="M235 235 L245 256 L295 256 L305 235 Z" fill="#D8A25E" stroke="#B67E3A" stroke-width="1.2"/>
+        <ellipse cx="270" cy="235" rx="36" ry="9" fill="#E5B675" stroke="#B67E3A" stroke-width="1.2"/>
+        <polygon points="270,227 273,233 280,233 274,237 276,243 270,239 264,243 266,237 260,233 267,233" fill="#F4D39C"/>
+      </g>
+    
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#FBF8F1"/>
+      <stop offset="100%" stop-color="#EDE5D5"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#AA8220"/>
+      <stop offset="100%" stop-color="#E5C158"/>
+    </linearGradient>
+    <linearGradient id="crimsonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#96222B"/>
+      <stop offset="100%" stop-color="#5E1117"/>
+    </linearGradient>
+    <linearGradient id="forestGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#224938"/>
+      <stop offset="100%" stop-color="#10261C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#1A1815" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="320" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="372" height="292" fill="none" stroke="#CBBFA8" stroke-width="1"/>
+  <ellipse cx="200" cy="264" rx="105" ry="14" fill="#1A1815" opacity="0.1"/>
+  
+      <g filter="url(#softShadow)">
+        <!-- Porcelain Pedestal Plate -->
+        <path d="M105 232 Q200 248 295 232 L280 246 Q200 260 120 246 Z" fill="#FFFFFF" stroke="#D1C7B7" stroke-width="1.5"/>
+        <rect x="172" y="244" width="56" height="12" rx="3" fill="#F2ECE1" stroke="#D1C7B7" stroke-width="1.2"/>
+        <!-- Rich Dark Pudding Dome -->
+        <path d="M126 232 C126 150, 274 150, 274 232 Z" fill="#3B2314"/>
+        <path d="M136 226 C138 165, 210 158, 235 175 C195 170, 155 185, 146 226 Z" fill="#4E301D" opacity="0.7"/>
+        <!-- Brandy Butter Icing Drip -->
+        <path d="M148 182 C168 162, 232 162, 252 182 C258 188, 252 199, 242 194 C235 190, 232 206, 222 203 C214 200, 212 188, 202 190 C192 192, 190 208, 180 204 C172 200, 170 187, 160 192 C150 197, 142 188, 148 182 Z" fill="#FFFDF7" stroke="#E6DEC8" stroke-width="1.2"/>
+        <!-- Holly Leaves & Berries -->
+        <path d="M200 164 C184 148, 166 154, 174 168 C182 172, 192 168, 200 164 Z" fill="url(#forestGrad)"/>
+        <path d="M200 164 C216 148, 234 154, 226 168 C218 172, 208 168, 200 164 Z" fill="url(#forestGrad)"/>
+        <circle cx="196" cy="162" r="5" fill="url(#crimsonGrad)"/>
+        <circle cx="205" cy="161" r="5" fill="url(#crimsonGrad)"/>
+        <circle cx="200" cy="168" r="5" fill="url(#crimsonGrad)"/>
+      </g>
+    
+</svg>
