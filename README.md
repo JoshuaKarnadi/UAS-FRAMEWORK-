@@ -105,9 +105,9 @@ Seeder berjalan otomatis saat startup (idempoten, aman dijalankan berulang).
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@albionnoel.com` | `admin123` |
-| Customer | `joshua@example.com` | `user123` |
-| Customer | `jovan@example.com` | `user123` |
+| Admin | `admin@gmail.com` | `admin123` |
+| Customer | `joshua@gmail.com` | `user123` |
+| Customer | `jovan@gmail.com` | `user123` |
 
 *(Catatan: Jika Anda mengubah email admin pada `app/seed.py`, gunakan kredensial yang telah disesuaikan).*
 
